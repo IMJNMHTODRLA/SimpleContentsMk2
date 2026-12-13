@@ -1,0 +1,20 @@
+name: SimpleContentsMk2
+version: '${version}'
+description: "github: https://github.com/IMJNMHTODRLA/SimpleAntiCheat"
+
+main: _RedGold__.simpleContentsMk2.SimpleContentsMk2
+api-version: '26.3'
+load: POSTWORLD
+
+commands:
+  item:
+    permission: simplecontents.normal
+  world:
+    using: "/world [main|pvp]"
+    permission: simplecontents.normal
+
+permissions:
+  simplecontents.normal:
+    default: true
+  simplecontents.admin:
+    default: op
