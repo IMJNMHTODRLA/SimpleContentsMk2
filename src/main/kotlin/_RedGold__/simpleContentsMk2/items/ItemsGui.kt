@@ -29,11 +29,13 @@ class ItemsHolder : InventoryHolder {
 object ItemsListener : Listener {
     @EventHandler
     fun onInventoryClick(event: InventoryClickEvent) {
-        if (event.inventory.holder !is ItemsHolder) return
+        if (event.view.topInventory.holder !is ItemsHolder) return
 
-        event.isCancelled = true
+        if (event.rawSlot < event.view.topInventory.size) {
+            event.isCancelled = true
 
-        val item = event.currentItem?.clone()?: return
-        event.whoClicked.setItemOnCursor(item)
+            val item = event.currentItem?.clone() ?: return
+            event.whoClicked.setItemOnCursor(item)
+        }
     }
 }
